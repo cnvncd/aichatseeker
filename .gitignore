@@ -1,0 +1,10 @@
+.env
+*.log
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+data/
+*.txt

@@ -1,0 +1,17 @@
+[Unit]
+Description=aichatseeker — daily AI summary of Telegram traffic chats
+After=network-online.target omniroute.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/aichatseeker
+ExecStart=/root/aichatseeker/venv/bin/python -m aichatseeker.main
+Restart=on-failure
+RestartSec=10
+StandardOutput=append:/root/aichatseeker/aichatseeker.log
+StandardError=append:/root/aichatseeker/aichatseeker.log
+
+[Install]
+WantedBy=multi-user.target
